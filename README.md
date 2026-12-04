@@ -10,7 +10,7 @@ A zero-install, removable-drive coding setup for school Windows PCs. This reposi
 
 - `start_rustdesk.bat` - drive-relative portable RustDesk launcher.
 - `host/configure_host.ps1` - writes a hashed permanent password and the current-user startup entry; no service install.
-- `host/repair_usb.ps1` - restores the complete RustDesk runtime onto the removable drive.
+- `host/repair_usb.ps1` - restores the complete RustDesk runtime onto the removable drive. It defaults to `C:\Tools\RustDesk\portable_full`; pass `-SourceApp` if the extracted client is elsewhere.
 - `host/fix_permanent_password.py` - advanced `01`-format password repair helper.
 - `client/` - download instructions for the portable client release.
 - `docs/` - USB layout and rebuild outline.
