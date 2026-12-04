@@ -1,0 +1,32 @@
+# Live secrets - never commit
+.env
+**/.env
+**/*.env
+credentials.txt
+**/credentials.txt
+**/*credentials*.txt
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+
+# RustDesk runtime state and logs
+RustDesk.toml
+RustDesk2.toml
+*.log
+**/RustDesk/config/
+**/logs/
+
+# Large local artifacts
+*.msi
+*.zip
+*.7z
+*.exe
+screen.png
+portable_full/
+msi_extract/
+pynacl/
+temp/
+home/
