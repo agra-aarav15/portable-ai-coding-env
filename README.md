@@ -2,6 +2,8 @@
 
 A zero-install, removable-drive coding setup for school Windows PCs. This repository publishes the safe, reusable pieces: the RustDesk portable access layer, host setup scripts, and the USB layout documentation.
 
+**Start here:** [Full setup and usage guide](docs/GUIDE.md).
+
 **Public host ID:** `90710411`
 
 > **No live secrets are published.** The RustDesk password, `credentials.txt`, `.env`, provider API keys, and runtime logs are deliberately excluded. Share the password separately with people you trust. See [SECURITY.md](SECURITY.md).
@@ -13,12 +15,18 @@ A zero-install, removable-drive coding setup for school Windows PCs. This reposi
 - `host/repair_usb.ps1` - restores the complete RustDesk runtime onto the removable drive. It defaults to `C:\Tools\RustDesk\portable_full`; pass `-SourceApp` if the extracted client is elsewhere.
 - `host/fix_permanent_password.py` - advanced `01`-format password repair helper.
 - `client/` - download instructions for the portable client release.
-- `docs/` - USB layout and rebuild outline.
+- `docs/GUIDE.md` - full end-to-end host, USB, school, verification, and troubleshooting guide.
+- `docs/ENVIRONMENT.md` - USB layout and observed versions.
+- `docs/BUILD.md` - rebuild outline.
+- `docs/APPDATA.md` - why raw AppData is private and what is published instead.
+- `docs/APPDATA_INVENTORY.md` - sanitized file counts and sizes only.
+- `appdata-template/` - sanitized directory skeleton; no secrets.
+- `tools/appdata-inventory.ps1` - writes a names-and-sizes-only manifest; it never reads file contents.
 
 ## Client quick start
 
 1. Open the [Releases](https://github.com/agra-aarav15/portable-ai-coding-env/releases) page and download `RustDesk-1.5.3-portable.zip`.
-2. Extract it so the USB contains `<USB>:\RustDesk\app\rustdesk.exe` and `<USB>:\RustDesk\app\data\app.so`.
+2. Extract it so the USB contains `<USB>:\RustDesk\app\RustDesk.exe` and `<USB>:\RustDesk\app\data\app.so`.
 3. Copy `start_rustdesk.bat` to the USB root.
 4. Run `start_rustdesk.bat`. No installer and no admin rights are needed on the client PC.
 5. Enter ID `90710411` and the password supplied privately by the owner.
@@ -30,7 +38,7 @@ If the school blocks executables from removable media, use the RustDesk web clie
 The host is the Windows laptop being controlled. The scripts assume:
 
 ```text
-C:\Tools\RustDesk\app\rustdesk.exe
+C:\Tools\RustDesk\app\RustDesk.exe
 C:\Tools\RustDesk\credentials.txt
 ```
 
@@ -73,6 +81,12 @@ powercfg /setactive SCHEME_CURRENT
 
 The current laptop has AC standby/hibernate/disk set to never and AC lid close set to do nothing. On battery, lid close still sleeps.
 
+## AppData
+
+Raw `%APPDATA%` is **not** published. It contains live RustDesk password material, 9Router JWT/CLI secrets, its SQLite database, and the MITM private key. See [APPDATA.md](docs/APPDATA.md) and [APPDATA_INVENTORY.md](docs/APPDATA_INVENTORY.md).
+
+`appdata-template/` documents the safe, non-secret shape only. The real files are created by the applications on first run.
+
 ## Honest limits
 
 - **No Windows service.** Unattended access works only while `AUSU` is signed in and RustDesk is running.
@@ -92,8 +106,13 @@ host/configure_host.ps1
 host/repair_usb.ps1
 host/fix_permanent_password.py
 client/README.md
+docs/GUIDE.md
 docs/ENVIRONMENT.md
 docs/BUILD.md
+docs/APPDATA.md
+docs/APPDATA_INVENTORY.md
+appdata-template/
+tools/appdata-inventory.ps1
 SECURITY.md
 ```
 

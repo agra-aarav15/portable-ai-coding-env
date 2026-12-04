@@ -12,12 +12,23 @@ credentials.txt
 __pycache__/
 *.pyc
 
-# RustDesk runtime state and logs
-RustDesk.toml
-RustDesk2.toml
+# Raw AppData / runtime state
+appdata/
+appdata-inventory.json
+**/jwt-secret
+**/cli-secret
+**/rootCA.key
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+**/RustDesk/config/RustDesk.toml
+**/RustDesk/config/RustDesk2.toml
+**/RustDesk/config/RustDesk_hwcodec.toml
+**/RustDesk/config/RustDesk_local.toml
+**/RustDesk/log/
+**/9router/auth/
+**/9router/db/
 *.log
-**/RustDesk/config/
-**/logs/
 
 # Large local artifacts
 *.msi
